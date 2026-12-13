@@ -4,9 +4,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project
 
-Intl transformers (`ang3/php-etl-intl-transformer`), namespace `Ang3\Component\ETL\Bridge\Intl\`: a bridge of the ETL engine `ang3/php-etl-engine` (sibling repository `../php-etl-engine`). Requires PHP >= 8.2. It provides named transformers (`Ang3\Component\ETL\Contract\FieldTransformerInterface`) relying on countries, currencies and languages: codes, names and symbols in any locale, from symfony/intl.
+PHP Intl Normalizer (`ang3/php-intl-normalizer`), namespace `Ang3\Component\Normalizer\Intl\`: normalizers built on the core `ang3/php-normalizer` (sibling repository `../php-normalizer`, path repository in `composer.json` and volume in `compose.yaml` during development: replace it by the released version before publishing). Requires PHP >= 8.2.
 
-During development, the engine is read from the sibling repository (path repository in `composer.json`, volume in `compose.yaml`): replace it by the released version before publishing.
+Normalizers of countries, currencies and languages to their ISO codes, from codes, symbols, aliases and names in any locale (symfony/intl).
 
 ## Language
 
@@ -39,8 +39,12 @@ CI (`.github/workflows/ci.yml`) runs on every push to `main` and every PR: `test
 
 ## Rules
 
-- Follow the conventions of the engine: options schemas validated before the first row, stateless transformers, null returned unchanged, validation errors (`InvalidFieldValueException`) with structured details (`transformer`, `reason`...), constant memory.
-- Do not use the classes of the engine marked `@internal`.
+- A normalizer normalizes one value, with no context: it implements `NormalizerInterface` (usually by extending `AbstractNormalizer`), declares its options in an options schema, returns null for null and empty values, and throws a `NormalizationException` with a stable code, a `reason` and structured details.
+- Normalizers are stateless (caches bounded by the configuration only): they normalize very large datasets with a constant memory footprint.
+- Dirty values are the norm: Unicode spaces, invisible characters, typographic punctuation, broken encodings.
+- Data which changes over time (countries, currencies, numbering plans...) comes from maintained libraries, never from tables copied in the code.
+- Requires ext-intl: symfony/intl needs it for the locales other than English.
+- Do not depend on the ETL engine: it depends on this package, through its generic adapter.
 - Keep the cookbook in `docs/en/` and `docs/fr/` up to date, and record every user-facing change in `CHANGELOG.md`.
 - Examples stay generic: no vocabulary from a consumer's business domain.
 

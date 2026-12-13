@@ -1,55 +1,56 @@
-# Transformers intl
+# Normaliseurs intl
 
 > 🇬🇧 [English version](../en/index.md)
 
-Trois transformers qui normalisent des valeurs en codes ISO, avec les données de symfony/intl (mises à jour avec les
-normes ISO). La comparaison des noms ignore la casse, les accents, les espaces et les tirets. Un nom ou un symbole
-partagé par plusieurs codes est ambigu et n'est jamais tranché en silence.
+Trois normaliseurs de valeurs en codes ISO, avec les données de symfony/intl (mises à jour avec les normes ISO). La
+comparaison des noms ignore la casse, les accents, les espaces, les tirets et les points. Un nom ou un symbole partagé par
+plusieurs codes est ambigu et n'est jamais tranché en silence.
 
-## Options communes
+## Paramètres communs
 
-| Option          | Type         | Défaut         | Description                                                                    |
-|-----------------|--------------|----------------|--------------------------------------------------------------------------------|
-| `output`        | string       | (voir plus bas) | Forme du résultat.                                                            |
-| `output_locale` | string       | `en`           | Langue des sorties `name` (et `symbol`).                                       |
-| `locales`       | list<string> | `["en", "fr"]` | Langues des noms à reconnaître.                                                |
-| `aliases`       | map          | `{}`           | Autres noms et leur code, par exemple `{"Métropole": "FR"}`.                   |
-| `accepted`      | list<string> | `[]`           | Codes acceptés (tous par défaut).                                              |
-| `on_invalid`    | string       | `error`        | Valeur inconnue ou non acceptée : `error`, `null` ou `pass` (inchangée).       |
+| Paramètre       | Type                    | Défaut         | Description                                                          |
+|-----------------|-------------------------|----------------|----------------------------------------------------------------------|
+| `$format`       | enum                    | (voir plus bas) | Forme du résultat.                                                  |
+| `$outputLocale` | `string`                | `'en'`         | Langue des noms et symboles renvoyés.                                |
+| `$locales`      | `list<string>`          | `['en', 'fr']` | Langues des noms à reconnaître.                                      |
+| `$aliases`      | `array<string, string>` | `[]`           | Autres noms et leur code (ou nom), par exemple `['Métropole' => 'FR']`. |
+| `$accepted`     | `list<string>`          | `[]`           | Codes ou noms acceptés (tous quand vide).                            |
+| `$onInvalid`    | `OnInvalid`             | `Error`        | Valeur inconnue ou non acceptée : `Error`, `Null` ou `Pass`.         |
 
-Erreurs : `invalid_field_value`, avec les paramètres `transformer`, `expected` et `reason` (`unknown` ou `not_accepted`).
-Une valeur nulle ou vide donne null.
+Les langues, les alias et les valeurs acceptées sont contrôlés par le constructeur (`InvalidParameterException`), et
+résolus une seule fois. Erreurs : `invalid_country`, `invalid_currency` ou `invalid_language`, avec le motif `unknown` ou
+`not_accepted`. Une valeur nulle ou vide donne null.
 
-## country
+## CountryNormalizer
 
 ISO 3166-1, à partir d'un code alpha-2 (`fr`), d'un code alpha-3 (`FRA`), d'un alias ou d'un nom (`Allemagne`, `Germany`).
 
-| `output` | Résultat                                   |
-|----------|--------------------------------------------|
-| `alpha2` | `DE` (par défaut)                          |
-| `alpha3` | `DEU`                                      |
-| `name`   | `Allemagne` (avec `output_locale: fr`)     |
+| `$format` (`CountryFormat`) | Résultat                                  |
+|-----------------------------|-------------------------------------------|
+| `Alpha2` (`alpha2`)         | `DE` (par défaut)                         |
+| `Alpha3` (`alpha3`)         | `DEU`                                     |
+| `Name` (`name`)             | `Allemagne` (avec `outputLocale: 'fr'`)   |
 
-## currency
+## CurrencyNormalizer
 
 ISO 4217, à partir d'un code (`eur`), d'un symbole (`€`, `$US`, `F CFA`), d'un alias ou d'un nom (`euro`, `euros`).
 
-| Option    | Type | Défaut                                    | Description                                              |
-|-----------|------|-------------------------------------------|----------------------------------------------------------|
-| `symbols` | map  | `{"$": "USD", "£": "GBP", "¥": "JPY"}`    | Devise des symboles partagés par plusieurs devises.      |
+| Paramètre  | Type                    | Défaut                                   | Description                                              |
+|------------|-------------------------|------------------------------------------|----------------------------------------------------------|
+| `$symbols` | `array<string, string>` | `['$' => 'USD', '£' => 'GBP', '¥' => 'JPY']` | Devise des symboles partagés par plusieurs devises.  |
 
-| `output` | Résultat              |
-|----------|-----------------------|
-| `code`   | `EUR` (par défaut)    |
-| `name`   | `euro`                |
-| `symbol` | `€`                   |
+| `$format` (`CurrencyFormat`) | Résultat              |
+|------------------------------|-----------------------|
+| `Code` (`code`)              | `EUR` (par défaut)    |
+| `Name` (`name`)              | `euro`                |
+| `Symbol` (`symbol`)          | `€`                   |
 
-## language
+## LanguageNormalizer
 
 ISO 639, à partir d'un code (`fr`, `fra`), d'un alias ou d'un nom (`Français`, `German`).
 
-| `output` | Résultat                                                              |
-|----------|-----------------------------------------------------------------------|
-| `alpha2` | `fr` (par défaut ; le code alpha-3 quand il n'existe pas d'alpha-2)   |
-| `alpha3` | `fra`                                                                 |
-| `name`   | `français` (avec `output_locale: fr`)                                 |
+| `$format` (`LanguageFormat`) | Résultat                                                              |
+|------------------------------|-----------------------------------------------------------------------|
+| `Alpha2` (`alpha2`)          | `fr` (par défaut ; le code alpha-3 quand il n'existe pas d'alpha-2)   |
+| `Alpha3` (`alpha3`)          | `fra`                                                                 |
+| `Name` (`name`)              | `français` (avec `outputLocale: 'fr'`)                                |

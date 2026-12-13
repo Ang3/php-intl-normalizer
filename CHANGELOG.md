@@ -7,5 +7,5 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [0.1.0] - Unreleased
 
-First release: `country` (ISO 3166-1), `currency` (ISO 4217) and `language` (ISO 639) transformers, from codes,
-symbols, aliases and names in any locale (symfony/intl).
+First release: `CountryNormalizer` (ISO 3166-1), `CurrencyNormalizer` (ISO 4217) and `LanguageNormalizer` (ISO 639), from
+codes, symbols, aliases and names in any locale (symfony/intl).

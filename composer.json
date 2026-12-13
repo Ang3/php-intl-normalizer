@@ -1,11 +1,13 @@
 {
-  "name": "ang3/php-etl-intl-transformer",
+  "name": "ang3/php-intl-normalizer",
   "type": "library",
-  "description": "Countries, currencies and languages: codes, names and symbols in any locale, from symfony/intl.",
+  "description": "Normalizers of countries, currencies and languages to their ISO codes, from codes, symbols, aliases and names in any locale (symfony/intl).",
   "keywords": [
     "php",
-    "etl",
-    "transformer",
+    "normalizer",
+    "normalization",
+    "data",
+    "cleaning",
     "intl",
     "country",
     "currency",
@@ -21,18 +23,18 @@
   ],
   "autoload": {
     "psr-4": {
-      "Ang3\\Component\\ETL\\Bridge\\Intl\\": "src/"
+      "Ang3\\Component\\Normalizer\\Intl\\": "src/"
     }
   },
   "autoload-dev": {
     "psr-4": {
-      "Ang3\\Component\\ETL\\Bridge\\Intl\\Tests\\": "tests/"
+      "Ang3\\Component\\Normalizer\\Intl\\Tests\\": "tests/"
     }
   },
   "require": {
     "php": ">=8.2",
+    "ang3/php-normalizer": "^0.1",
     "ext-intl": "*",
-    "ang3/php-etl-engine": "^0.2",
     "symfony/intl": "^7.4 || ^8.0"
   },
   "require-dev": {
@@ -40,19 +42,19 @@
     "phpstan/phpstan": "^2.1",
     "friendsofphp/php-cs-fixer": "^3.92"
   },
+  "config": {
+    "sort-packages": true
+  },
   "repositories": [
     {
       "type": "path",
-      "url": "../php-etl-engine",
+      "url": "../php-normalizer",
       "options": {
         "symlink": true,
         "versions": {
-          "ang3/php-etl-engine": "0.2.0"
+          "ang3/php-normalizer": "0.1.0"
         }
       }
     }
-  ],
-  "config": {
-    "sort-packages": true
-  }
+  ]
 }
