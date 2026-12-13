@@ -66,6 +66,8 @@ final class IntlNormalizersTest extends TestCase
         yield 'language English name' => [$language, 'german', 'de'];
         yield 'language to alpha-3' => [static fn (): LanguageNormalizer => new LanguageNormalizer(format: LanguageFormat::Alpha3), 'français', 'fra'];
         yield 'language to name' => [static fn (): LanguageNormalizer => new LanguageNormalizer(format: LanguageFormat::Name, outputLocale: 'fr'), 'es', 'espagnol'];
+        yield 'language without alpha-3 code' => [static fn (): LanguageNormalizer => new LanguageNormalizer(format: LanguageFormat::Alpha3), 'Tagalog', 'tl'];
+        yield 'alpha-3 code without name' => [static fn (): LanguageNormalizer => new LanguageNormalizer(format: LanguageFormat::Name, onInvalid: OnInvalid::Null), 'apc', null];
     }
 
     /**
@@ -112,6 +114,8 @@ final class IntlNormalizersTest extends TestCase
         yield 'alias to an unknown country' => [static fn (): CountryNormalizer => new CountryNormalizer(aliases: ['Home' => 'Atlantis']), 'aliases.Home'];
         yield 'unknown accepted country' => [static fn (): CountryNormalizer => new CountryNormalizer(accepted: ['FR', 'XX']), 'accepted[1]'];
         yield 'symbol of an unknown currency' => [static fn (): CurrencyNormalizer => new CurrencyNormalizer(symbols: ['$' => 'XYZ']), 'symbols.$'];
+        yield 'invalid currency locales' => [static fn (): CurrencyNormalizer => new CurrencyNormalizer(locales: ['en', 5]), 'locales[1]'];
+        yield 'alias of punctuation only' => [static fn (): CountryNormalizer => new CountryNormalizer(aliases: ['-' => 'FR']), 'aliases.-'];
     }
 
     /**

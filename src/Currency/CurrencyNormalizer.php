@@ -52,8 +52,8 @@ final class CurrencyNormalizer extends AbstractIntlNormalizer
         array $symbols = self::SYMBOLS,
         private readonly OnInvalid $onInvalid = OnInvalid::Error,
     ) {
-        $locales = array_values(array_filter($locales, 'is_string'));
-        $this->names = new NameIndex(static fn (string $locale): array => Currencies::getNames($locale), $locales);
+        $indexLocales = array_values(array_filter($locales, 'is_string'));
+        $this->names = new NameIndex(static fn (string $locale): array => Currencies::getNames($locale), $indexLocales);
         $this->symbolIndex = new NameIndex(static function (string $locale): array {
             $symbols = [];
 
@@ -66,14 +66,16 @@ final class CurrencyNormalizer extends AbstractIntlNormalizer
             }
 
             return $symbols;
-        }, $locales);
+        }, $indexLocales);
 
         self::assertStringMap('symbols', $symbols);
 
         foreach ($symbols as $symbol => $code) {
             $code = strtoupper($code);
             self::check(Currencies::exists($code), 'symbols', sprintf('The currency "%s" is unknown.', $code), sprintf('symbols.%s', $symbol));
-            $this->preferredSymbols[NameIndex::key((string) $symbol)] = $code;
+            $key = NameIndex::key((string) $symbol);
+            self::check('' !== $key, 'symbols', 'A symbol cannot be made of punctuation only.', sprintf('symbols.%s', $symbol));
+            $this->preferredSymbols[$key] = $code;
         }
 
         $this->configure($locales, $aliases, $accepted, $outputLocale);

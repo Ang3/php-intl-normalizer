@@ -12,6 +12,7 @@ namespace Ang3\Component\Normalizer\Intl\Language;
 use Ang3\Component\Normalizer\Intl\AbstractIntlNormalizer;
 use Ang3\Component\Normalizer\Intl\NameIndex;
 use Ang3\Component\Normalizer\OnInvalid;
+use Symfony\Component\Intl\Exception\MissingResourceException;
 use Symfony\Component\Intl\Languages;
 
 /**
@@ -53,9 +54,9 @@ final class LanguageNormalizer extends AbstractIntlNormalizer
             if (Languages::alpha3CodeExists($lower)) {
                 try {
                     return Languages::getAlpha2Code($lower);
-                } catch (\Throwable) {
-                    // A language without alpha-2 code
-                    return $lower;
+                } catch (MissingResourceException) {
+                    // An alpha-3 code without alpha-2 code nor name ("tgl", "apc"): not a known language
+                    return null;
                 }
             }
         }
@@ -67,9 +68,25 @@ final class LanguageNormalizer extends AbstractIntlNormalizer
     {
         return match ($this->format) {
             LanguageFormat::Alpha2 => $code,
-            LanguageFormat::Alpha3 => 3 === \strlen($code) ? $code : Languages::getAlpha3Code($code),
+            LanguageFormat::Alpha3 => self::alpha3($code),
             LanguageFormat::Name => Languages::getName($code, $this->outputLocale),
         };
+    }
+
+    /**
+     * The alpha-3 code, or the code itself for the languages without alpha-3 code ("tl", "sh", "tw").
+     */
+    private static function alpha3(string $code): string
+    {
+        if (3 === \strlen($code)) {
+            return $code;
+        }
+
+        try {
+            return Languages::getAlpha3Code($code);
+        } catch (MissingResourceException) {
+            return $code;
+        }
     }
 
     protected function expected(): string

@@ -52,5 +52,5 @@ ISO 639, from a code (`fr`, `fra`), an alias or a name (`Français`, `German`).
 | `$format` (`LanguageFormat`) | Result                                                         |
 |------------------------------|----------------------------------------------------------------|
 | `Alpha2` (`alpha2`)          | `fr` (default; the alpha-3 code when there is no alpha-2 one)  |
-| `Alpha3` (`alpha3`)          | `fra`                                                          |
+| `Alpha3` (`alpha3`)          | `fra` (the alpha-2 code when there is no alpha-3 one: `tl`)    |
 | `Name` (`name`)              | `français` (with `outputLocale: 'fr'`)                         |

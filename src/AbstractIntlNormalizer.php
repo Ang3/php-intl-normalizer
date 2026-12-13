@@ -53,7 +53,9 @@ abstract class AbstractIntlNormalizer extends AbstractNormalizer
         }
 
         foreach ($aliases as $alias => $code) {
-            $this->aliasCodes[NameIndex::key((string) $alias)] = $this->resolve($code)
+            $key = NameIndex::key((string) $alias);
+            self::check('' !== $key, 'aliases', 'An alias cannot be made of punctuation only.', sprintf('aliases.%s', $alias));
+            $this->aliasCodes[$key] = $this->resolve($code)
                 ?? throw new InvalidParameterException('aliases', sprintf('"%s" is not %s.', $code, $this->expected()), sprintf('aliases.%s', $alias));
         }
 

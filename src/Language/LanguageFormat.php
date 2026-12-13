@@ -11,7 +11,7 @@ namespace Ang3\Component\Normalizer\Intl\Language;
 
 /**
  * Form of the normalized language: ISO 639 alpha-2 code ("fr", the alpha-3 code for the languages without alpha-2 code),
- * alpha-3 code ("fra"), or name in the output locale.
+ * alpha-3 code ("fra", the alpha-2 code for the languages without alpha-3 code), or name in the output locale.
  */
 enum LanguageFormat: string
 {
