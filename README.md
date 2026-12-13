@@ -1,6 +1,13 @@
 PHP Intl Normalizer
 ===================
 
+[![CI](https://github.com/Ang3/php-intl-normalizer/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Ang3/php-intl-normalizer/actions/workflows/ci.yml)
+[![PHP Version Require](https://poser.pugx.org/ang3/php-intl-normalizer/require/php)](https://packagist.org/packages/ang3/php-intl-normalizer)
+[![Latest Stable Version](https://poser.pugx.org/ang3/php-intl-normalizer/v/stable)](https://packagist.org/packages/ang3/php-intl-normalizer)
+[![Latest Unstable Version](https://poser.pugx.org/ang3/php-intl-normalizer/v/unstable)](https://packagist.org/packages/ang3/php-intl-normalizer)
+[![Total Downloads](https://poser.pugx.org/ang3/php-intl-normalizer/downloads)](https://packagist.org/packages/ang3/php-intl-normalizer)
+[![License](https://poser.pugx.org/ang3/php-intl-normalizer/license)](https://packagist.org/packages/ang3/php-intl-normalizer)
+
 [Normalizers](https://github.com/Ang3/php-normalizer) of **countries**, **currencies** and **languages** to their ISO
 codes — from codes, symbols, aliases or names in any locale — with the data of
 [symfony/intl](https://symfony.com/doc/current/components/intl.html), which follows the ISO standards.
