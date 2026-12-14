@@ -37,7 +37,7 @@ ISO 4217, from a code (`eur`), a symbol (`€`, `$US`, `F CFA`), an alias or a n
 
 | Parameter  | Type                    | Default                                  | Description                                     |
 |------------|-------------------------|------------------------------------------|-------------------------------------------------|
-| `$symbols` | `array<string, string>` | `[]` | Currency of the symbols shared by several ones (`$`, `£`, `¥`), invalid without it (`ambiguous` reason); `CurrencyNormalizer::SYMBOLS` gives their most common reading (USD, GBP, JPY). |
+| `$symbols` | `array<string, string>` | `[]` | Currency of the symbols shared by several ones (`$`, `£`, `¥`), invalid without it (`ambiguous` reason); `CurrencyNormalizer::AMBIGUOUS_SYMBOLS` gives their most common reading (USD, GBP, JPY). |
 
 | `$format` (`CurrencyFormat`) | Result          |
 |------------------------------|-----------------|

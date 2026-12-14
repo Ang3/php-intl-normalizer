@@ -11,7 +11,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - `CurrencyNormalizer`: the symbols shared by several currencies (`$`, `£`, `¥`) are invalid by default, with the
   `ambiguous` reason, instead of being read as USD, GBP and JPY; `$symbols` gives their currency for a source, and
-  `CurrencyNormalizer::SYMBOLS` keeps their most common reading.
+  `CurrencyNormalizer::AMBIGUOUS_SYMBOLS` keeps their most common reading.
 
 - Compatible with `ang3/php-normalizer` 0.2.
 - The documentation presents the normalizer as a standalone library, without reference to any consumer.

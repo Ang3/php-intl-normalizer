@@ -37,7 +37,7 @@ ISO 4217, à partir d'un code (`eur`), d'un symbole (`€`, `$US`, `F CFA`), d'u
 
 | Paramètre  | Type                    | Défaut                                   | Description                                              |
 |------------|-------------------------|------------------------------------------|----------------------------------------------------------|
-| `$symbols` | `array<string, string>` | `[]` | Devise des symboles partagés par plusieurs devises (`$`, `£`, `¥`), invalides sans elle (raison `ambiguous`) ; `CurrencyNormalizer::SYMBOLS` donne leur lecture la plus courante (USD, GBP, JPY). |
+| `$symbols` | `array<string, string>` | `[]` | Devise des symboles partagés par plusieurs devises (`$`, `£`, `¥`), invalides sans elle (raison `ambiguous`) ; `CurrencyNormalizer::AMBIGUOUS_SYMBOLS` donne leur lecture la plus courante (USD, GBP, JPY). |
 
 | `$format` (`CurrencyFormat`) | Résultat              |
 |------------------------------|-----------------------|

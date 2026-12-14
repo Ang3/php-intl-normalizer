@@ -20,21 +20,17 @@ use Symfony\Component\Intl\Currencies;
  *
  * A symbol shared by several currencies ("$": dollars of the United States, Canada, Australia, Mexico...; "£"; "¥":
  * yen and yuan) is ambiguous, and invalid by default: $symbols gives the currency of the symbols of a source
- * (e.g. ['$' => 'CAD']), self::SYMBOLS their most common reading ("$" USD, "£" GBP, "¥" JPY).
+ * (e.g. ['$' => 'CAD']), self::AMBIGUOUS_SYMBOLS their most common reading ("$" USD, "£" GBP, "¥" JPY).
  *
  * Errors: "invalid_currency", with the "unknown", "ambiguous" or "not_accepted" reason.
  */
 final class CurrencyNormalizer extends AbstractIntlNormalizer
 {
     /**
-     * The most common reading of the ambiguous symbols, to give as $symbols when it suits the source.
+     * The symbols shared by several currencies, with their most common reading: without currency unless $symbols gives
+     * one (e.g. self::AMBIGUOUS_SYMBOLS, when the source follows these readings).
      */
-    public const SYMBOLS = ['$' => 'USD', '£' => 'GBP', '¥' => 'JPY'];
-
-    /**
-     * Symbols shared by several currencies, without currency unless $symbols gives one.
-     */
-    public const AMBIGUOUS_SYMBOLS = ['$', '£', '¥'];
+    public const AMBIGUOUS_SYMBOLS = ['$' => 'USD', '£' => 'GBP', '¥' => 'JPY'];
 
     private readonly NameIndex $names;
     private readonly NameIndex $symbolIndex;
@@ -121,7 +117,7 @@ final class CurrencyNormalizer extends AbstractIntlNormalizer
 
     private static function isAmbiguous(string $value): bool
     {
-        return \in_array(trim($value), self::AMBIGUOUS_SYMBOLS, true);
+        return isset(self::AMBIGUOUS_SYMBOLS[trim($value)]);
     }
 
     protected function format(string $code): string

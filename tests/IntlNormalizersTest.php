@@ -52,7 +52,7 @@ final class IntlNormalizersTest extends TestCase
         yield 'currency symbol' => [$currency, ' € ', 'EUR'];
         yield 'currency French symbol' => [$currency, '$US', 'USD'];
         yield 'currency CFA franc' => [$currency, 'F CFA', 'XOF'];
-        yield 'currency ambiguous symbol with the common readings' => [static fn (): CurrencyNormalizer => new CurrencyNormalizer(symbols: CurrencyNormalizer::SYMBOLS), '$', 'USD'];
+        yield 'currency ambiguous symbol with the common readings' => [static fn (): CurrencyNormalizer => new CurrencyNormalizer(symbols: CurrencyNormalizer::AMBIGUOUS_SYMBOLS), '$', 'USD'];
         yield 'currency unambiguous dollar symbol' => [$currency, 'CA$', 'CAD'];
         yield 'currency name' => [$currency, 'Euro', 'EUR'];
         yield 'currency plural name' => [$currency, 'euros', 'EUR'];
