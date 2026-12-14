@@ -18,8 +18,8 @@ plusieurs codes est ambigu et n'est jamais tranché en silence.
 | `$onInvalid`    | `OnInvalid`             | `Error`        | Valeur inconnue ou non acceptée : `Error`, `Null` ou `Pass`.         |
 
 Les langues, les alias et les valeurs acceptées sont contrôlés par le constructeur (`InvalidParameterException`), et
-résolus une seule fois. Erreurs : `invalid_country`, `invalid_currency` ou `invalid_language`, avec le motif `unknown` ou
-`not_accepted`. Une valeur nulle ou vide donne null.
+résolus une seule fois. Erreurs : `invalid_country`, `invalid_currency` ou `invalid_language`, avec le motif `unknown`,
+`not_accepted` ou `ambiguous` (symbole de devise partagé par plusieurs devises). Une valeur nulle ou vide donne null.
 
 ## CountryNormalizer
 
@@ -37,7 +37,7 @@ ISO 4217, à partir d'un code (`eur`), d'un symbole (`€`, `$US`, `F CFA`), d'u
 
 | Paramètre  | Type                    | Défaut                                   | Description                                              |
 |------------|-------------------------|------------------------------------------|----------------------------------------------------------|
-| `$symbols` | `array<string, string>` | `['$' => 'USD', '£' => 'GBP', '¥' => 'JPY']` | Devise des symboles partagés par plusieurs devises.  |
+| `$symbols` | `array<string, string>` | `[]` | Devise des symboles partagés par plusieurs devises (`$`, `£`, `¥`), invalides sans elle (raison `ambiguous`) ; `CurrencyNormalizer::SYMBOLS` donne leur lecture la plus courante (USD, GBP, JPY). |
 
 | `$format` (`CurrencyFormat`) | Résultat              |
 |------------------------------|-----------------------|

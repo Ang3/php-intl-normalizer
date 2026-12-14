@@ -18,8 +18,8 @@ codes is ambiguous and never resolved silently.
 | `$onInvalid`    | `OnInvalid`             | `Error`        | Unknown or not accepted value: `Error`, `Null` or `Pass`.        |
 
 The locales, the aliases and the accepted values are checked by the constructor (`InvalidParameterException`), and
-resolved once. Errors: `invalid_country`, `invalid_currency` or `invalid_language`, with the `unknown` or `not_accepted`
-reason. Null and empty values are returned as null.
+resolved once. Errors: `invalid_country`, `invalid_currency` or `invalid_language`, with the `unknown`, `not_accepted`
+or `ambiguous` (currency symbol shared by several currencies) reason. Null and empty values are returned as null.
 
 ## CountryNormalizer
 
@@ -37,7 +37,7 @@ ISO 4217, from a code (`eur`), a symbol (`€`, `$US`, `F CFA`), an alias or a n
 
 | Parameter  | Type                    | Default                                  | Description                                     |
 |------------|-------------------------|------------------------------------------|-------------------------------------------------|
-| `$symbols` | `array<string, string>` | `['$' => 'USD', '£' => 'GBP', '¥' => 'JPY']` | Currency of the symbols shared by several ones. |
+| `$symbols` | `array<string, string>` | `[]` | Currency of the symbols shared by several ones (`$`, `£`, `¥`), invalid without it (`ambiguous` reason); `CurrencyNormalizer::SYMBOLS` gives their most common reading (USD, GBP, JPY). |
 
 | `$format` (`CurrencyFormat`) | Result          |
 |------------------------------|-----------------|

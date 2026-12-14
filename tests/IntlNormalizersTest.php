@@ -52,7 +52,8 @@ final class IntlNormalizersTest extends TestCase
         yield 'currency symbol' => [$currency, ' € ', 'EUR'];
         yield 'currency French symbol' => [$currency, '$US', 'USD'];
         yield 'currency CFA franc' => [$currency, 'F CFA', 'XOF'];
-        yield 'currency ambiguous symbol with preference' => [$currency, '$', 'USD'];
+        yield 'currency ambiguous symbol with the common readings' => [static fn (): CurrencyNormalizer => new CurrencyNormalizer(symbols: CurrencyNormalizer::SYMBOLS), '$', 'USD'];
+        yield 'currency unambiguous dollar symbol' => [$currency, 'CA$', 'CAD'];
         yield 'currency name' => [$currency, 'Euro', 'EUR'];
         yield 'currency plural name' => [$currency, 'euros', 'EUR'];
         yield 'currency custom preference' => [static fn (): CurrencyNormalizer => new CurrencyNormalizer(symbols: ['$' => 'cad']), '$', 'CAD'];
@@ -88,6 +89,8 @@ final class IntlNormalizersTest extends TestCase
         yield 'country not accepted' => [new CountryNormalizer(accepted: ['FR']), 'DE', 'invalid_country', 'not_accepted'];
         yield 'unknown currency' => [new CurrencyNormalizer(), 'peanuts', 'invalid_currency', 'unknown'];
         yield 'currency code not in ISO' => [new CurrencyNormalizer(), 'ABC', 'invalid_currency', 'unknown'];
+        yield 'ambiguous dollar symbol' => [new CurrencyNormalizer(), '$', 'invalid_currency', 'ambiguous'];
+        yield 'ambiguous yen or yuan symbol' => [new CurrencyNormalizer(), ' ¥ ', 'invalid_currency', 'ambiguous'];
         yield 'unknown language' => [new LanguageNormalizer(), 'klingon language', 'invalid_language', 'unknown'];
     }
 

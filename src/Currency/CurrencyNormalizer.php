@@ -18,14 +18,23 @@ use Symfony\Component\Intl\Currencies;
  * Normalizes a currency to its ISO 4217 code, from a code ("eur"), a symbol ("€", "$US", "F CFA"), an alias or its name in
  * the given locales ("euro", "euros", "dollar des États-Unis"...), with the data of symfony/intl.
  *
- * A symbol shared by several currencies ("$", "£"...) is ambiguous: $symbols gives the currency of such symbols (by
- * default "$" is USD, "£" GBP and "¥" JPY).
+ * A symbol shared by several currencies ("$": dollars of the United States, Canada, Australia, Mexico...; "£"; "¥":
+ * yen and yuan) is ambiguous, and invalid by default: $symbols gives the currency of the symbols of a source
+ * (e.g. ['$' => 'CAD']), self::SYMBOLS their most common reading ("$" USD, "£" GBP, "¥" JPY).
  *
- * Errors: "invalid_currency", with the "unknown" or "not_accepted" reason.
+ * Errors: "invalid_currency", with the "unknown", "ambiguous" or "not_accepted" reason.
  */
 final class CurrencyNormalizer extends AbstractIntlNormalizer
 {
+    /**
+     * The most common reading of the ambiguous symbols, to give as $symbols when it suits the source.
+     */
     public const SYMBOLS = ['$' => 'USD', '£' => 'GBP', '¥' => 'JPY'];
+
+    /**
+     * Symbols shared by several currencies, without currency unless $symbols gives one.
+     */
+    public const AMBIGUOUS_SYMBOLS = ['$', '£', '¥'];
 
     private readonly NameIndex $names;
     private readonly NameIndex $symbolIndex;
@@ -41,7 +50,7 @@ final class CurrencyNormalizer extends AbstractIntlNormalizer
      * @param list<string>          $locales  locales of the names and symbols to recognize
      * @param array<string, string> $aliases  other names and their currency
      * @param list<string>          $accepted accepted currencies (all when empty)
-     * @param array<string, string> $symbols  currency of the symbols shared by several currencies
+     * @param array<string, string> $symbols  currency of the symbols shared by several currencies (none by default)
      */
     public function __construct(
         private readonly CurrencyFormat $format = CurrencyFormat::Code,
@@ -49,7 +58,7 @@ final class CurrencyNormalizer extends AbstractIntlNormalizer
         array $locales = ['en', 'fr'],
         array $aliases = [],
         array $accepted = [],
-        array $symbols = self::SYMBOLS,
+        array $symbols = [],
         private readonly OnInvalid $onInvalid = OnInvalid::Error,
     ) {
         $indexLocales = array_values(array_filter($locales, 'is_string'));
@@ -91,11 +100,28 @@ final class CurrencyNormalizer extends AbstractIntlNormalizer
 
         $key = NameIndex::key($value);
 
-        // Preferred symbols, names, plural names ("euros"), then symbols
-        return $this->preferredSymbols[$key]
-            ?? $this->names->find($value)
+        // Preferred symbols, names, plural names ("euros"), then symbols; an ambiguous symbol needs a preference
+        if (isset($this->preferredSymbols[$key])) {
+            return $this->preferredSymbols[$key];
+        }
+
+        if (self::isAmbiguous($value)) {
+            return null;
+        }
+
+        return $this->names->find($value)
             ?? (str_ends_with($key, 's') ? $this->names->find(substr($key, 0, -1)) : null)
             ?? $this->symbolIndex->find($value);
+    }
+
+    protected function unresolvedReason(string $value): string
+    {
+        return self::isAmbiguous($value) ? 'ambiguous' : 'unknown';
+    }
+
+    private static function isAmbiguous(string $value): bool
+    {
+        return \in_array(trim($value), self::AMBIGUOUS_SYMBOLS, true);
     }
 
     protected function format(string $code): string

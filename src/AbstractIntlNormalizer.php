@@ -69,6 +69,14 @@ abstract class AbstractIntlNormalizer extends AbstractNormalizer
      */
     abstract protected function resolve(string $value): ?string;
 
+    /**
+     * Reason of a value which is not resolved: "unknown", unless the normalizer tells it apart.
+     */
+    protected function unresolvedReason(string $value): string
+    {
+        return 'unknown';
+    }
+
     abstract protected function format(string $code): string;
 
     /**
@@ -97,7 +105,7 @@ abstract class AbstractIntlNormalizer extends AbstractNormalizer
 
         $code = $this->aliasCodes[NameIndex::key($string)] ?? $this->resolve($string);
         $reason = match (true) {
-            null === $code => 'unknown',
+            null === $code => $this->unresolvedReason($string),
             [] !== $this->acceptedCodes && !isset($this->acceptedCodes[$code]) => 'not_accepted',
             default => null,
         };
