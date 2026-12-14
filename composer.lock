@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "1557c198888e508f2ad24582ed9d0e5c",
+    "content-hash": "cafb9435e81123a623f257c5ad6a97a7",
     "packages": [
         {
             "name": "ang3/php-normalizer",

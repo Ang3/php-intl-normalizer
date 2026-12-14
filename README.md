@@ -34,10 +34,6 @@ use Ang3\Component\Normalizer\Intl\Language\LanguageNormalizer;
 (new LanguageNormalizer())->normalize('Français');  // "fr"
 ```
 
-In a pipeline of the [PHP ETL Engine](https://github.com/Ang3/php-etl-engine), register them with
-`ang3/php-etl-normalizer-transformer`:
-`NormalizerTransformers::register($builder, ['country' => CountryNormalizer::class, 'currency' => CurrencyNormalizer::class])`.
-
 Documentation
 -------------
 
