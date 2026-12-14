@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project
 
-PHP Intl Normalizer (`ang3/php-intl-normalizer`), namespace `Ang3\Component\Normalizer\Intl\`: normalizers built on the core `ang3/php-normalizer` (sibling repository `../php-normalizer`, path repository in `composer.json` and volume in `compose.yaml` during development: replace it by the released version before publishing). Requires PHP >= 8.2.
+PHP Intl Normalizer (`ang3/php-intl-normalizer`), namespace `Ang3\Component\Normalizer\Intl\`: normalizers built on the core `ang3/php-normalizer`. Requires PHP >= 8.2.
 
 Normalizers of countries, currencies and languages to their ISO codes, from codes, symbols, aliases and names in any locale (symfony/intl).
 
